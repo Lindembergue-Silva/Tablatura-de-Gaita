@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Sequência Melódica para Gaita</title>
+    <!-- Manifesto PWA -->
+    <link rel="manifest" href="manifest.json">
+    <style>
+        /* CSS para o design do site */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #333;
+        }
+
+        .buttons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+            justify-items: center;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #generateButton {
+            background-color: #007bff;
+            margin-top: 20px;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #4CAF50;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+    </style>
+    <script>
+        // Função para adicionar a sequência ao campo de texto
+        document.addEventListener('DOMContentLoaded', function() {
+            const generateButton = document.getElementById('generateButton');
+            const sequenceInput = document.getElementById('melodicSequence');
+            const message = document.getElementById('message');
+            const buttons = document.querySelectorAll('.furo-button');
+            
+            // Quando um botão de furo for clicado, adiciona a sequência
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const buttonValue = button.dataset.value;
+                    sequenceInput.value += buttonValue + " ";
+                });
+            });
+
+            // Quando o botão de gerar for clicado, cria o arquivo
+            generateButton.addEventListener('click', function() {
+                const sequence = sequenceInput.value.trim();
+                if (sequence) {
+                    generateTextFile(sequence);
+                    message.textContent = "Arquivo gerado com sucesso!";
+                } else {
+                    message.textContent = "Por favor, insira ou selecione uma sequência.";
+                }
+            });
+
+            // Função para gerar o arquivo .txt
+            function generateTextFile(sequence) {
+                const blob = new Blob([sequence], { type: 'text/plain' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'sequencia_gaita.txt';
+                link.click();
+            }
+        });
+
+        // Registrar o Service Worker para habilitar o PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/service-worker.js')
+                .then(function(registration) {
+                    console.log('Service Worker registrado com sucesso:', registration);
+                })
+                .catch(function(error) {
+                    console.log('Erro ao registrar o Service Worker:', error);
+                });
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Gerador de Sequência Melódica para Gaita</h1>
+        <p>Escolha os furos e sopros/aspiração abaixo:</p>
+        
+        <div class="buttons-container">
+            <!-- Botões para os furos e sopros/aspiração até o furo 7 -->
+            <button class="furo-button" data-value="1+">1+ (Soprado)</button>
+            <button class="furo-button" data-value="1-">1- (Aspirado)</button>
+            <button class="furo-button" data-value="2+">2+ (Soprado)</button>
+            <button class="furo-button" data-value="2-">2- (Aspirado)</button>
+
+            <button class="furo-button" data-value="3+">3+ (Soprado)</button>
+            <button class="furo-button" data-value="3-">3- (Aspirado)</button>
+            <button class="furo-button" data-value="4+">4+ (Soprado)</button>
+            <button class="furo-button" data-value="4-">4- (Aspirado)</button>
+
+            <button class="furo-button" data-value="5+">5+ (Soprado)</button>
+            <button class="furo-button" data-value="5-">5- (Aspirado)</button>
+            <button class="furo-button" data-value="6+">6+ (Soprado)</button>
+            <button class="furo-button" data-value="6-">6- (Aspirado)</button>
+
+            <button class="furo-button" data-value="7+">7+ (Soprado)</button>
+            <button class="furo-button" data-value="7-">7- (Aspirado)</button>
+        </div>
+
+        <label for="melodicSequence">Sequência escolhida:</label>
+        <textarea id="melodicSequence" placeholder="A sequência vai aparecer aqui..."></textarea>
+
+        <button id="generateButton">Gerar Arquivo</button>
+        <p id="message"></p>
+    </div>
+</body>
+</html>
